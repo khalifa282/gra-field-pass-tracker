@@ -156,9 +156,9 @@ class FieldPassRenewalWizard(models.TransientModel):
 
     @api.depends('document_type')
     def _compute_entity_type(self):
-        emp_types = [d[0] for d in DOCUMENT_TYPES[:8]]
+        vehicle_types = ('registration', 'third_party', 'clearance')
         for r in self:
-            r.entity_type = 'employee' if r.document_type in emp_types else 'vehicle'
+            r.entity_type = 'vehicle' if r.document_type in vehicle_types else 'employee'
 
     @api.depends('document_type', 'employee_id', 'vehicle_id', 'entity_type')
     def _compute_status(self):
